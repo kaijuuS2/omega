@@ -10,19 +10,12 @@ interface PedidoReceiptProps {
 }
 
 const STATUS_LABELS: Record<string, string> = {
-  Pendiente: 'Pendiente',
-  Entregado: 'Entregado',
-  Retornado: 'Retornado',
-  Completado: 'Completado',
-  Cancelado: 'Cancelado',
+  Pendiente: 'Pendiente', Entregado: 'Entregado',
+  Retornado: 'Retornado', Completado: 'Completado', Cancelado: 'Cancelado',
 };
-
 const STATUS_COLORS: Record<string, string> = {
-  Pendiente:  '#F59E0B',
-  Entregado:  '#3B82F6',
-  Retornado:  '#8B5CF6',
-  Completado: '#10B981',
-  Cancelado:  '#EF4444',
+  Pendiente: '#F59E0B', Entregado: '#3B82F6',
+  Retornado: '#8B5CF6', Completado: '#10B981', Cancelado: '#EF4444',
 };
 
 export const PedidoReceipt = forwardRef<HTMLDivElement, PedidoReceiptProps>(
@@ -39,55 +32,57 @@ export const PedidoReceipt = forwardRef<HTMLDivElement, PedidoReceiptProps>(
           fontFamily: 'Arial, Helvetica, sans-serif',
           fontSize: '13px',
           color: '#111827',
-          borderRadius: '16px',
           overflow: 'hidden',
-          boxShadow: '0 4px 24px rgba(0,0,0,0.12)',
+          // Sin borderRadius para que la imagen quede con bordes rectos
         }}
       >
-        {/* Header */}
-        <div style={{ backgroundColor: '#2563EB', padding: '16px 20px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
-            <div style={{
-              width: '32px', height: '32px', borderRadius: '8px',
-              backgroundColor: 'rgba(255,255,255,0.2)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '18px', fontWeight: 'bold', color: '#fff',
-            }}>
-              Ω
-            </div>
-            <div>
-              <div style={{ color: '#fff', fontWeight: 'bold', fontSize: '15px' }}>OMEGA Alquileres</div>
-              <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: '11px' }}>Comprobante de pedido</div>
-            </div>
+        {/* Header negro, esquinas rectas */}
+        <div style={{ backgroundColor: '#111827', padding: '18px 20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+          {/* Logo centrado en su cuadrado */}
+          <div style={{
+            width: '36px',
+            height: '36px',
+            borderRadius: '8px',
+            backgroundColor: '#2563EB',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+          }}>
+            <span style={{ color: '#fff', fontWeight: 'bold', fontSize: '20px', lineHeight: 1 }}>Ω</span>
+          </div>
+          <div>
+            <div style={{ color: '#fff', fontWeight: 'bold', fontSize: '15px' }}>OMEGA Alquileres</div>
+            <div style={{ color: 'rgba(255,255,255,0.6)', fontSize: '11px' }}>Comprobante de pedido</div>
           </div>
         </div>
 
-        {/* Estado + ID */}
+        {/* Estado + fecha */}
         <div style={{
           padding: '10px 20px',
           backgroundColor: '#F9FAFB',
           borderBottom: '1px solid #E5E7EB',
-          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
         }}>
-          <div style={{
-            display: 'inline-block',
+          <span style={{
             padding: '3px 10px',
             borderRadius: '99px',
-            backgroundColor: statusColor + '20',
+            border: `1.5px solid ${statusColor}`,
             color: statusColor,
             fontWeight: 'bold',
             fontSize: '12px',
           }}>
             {STATUS_LABELS[rental.status] ?? rental.status}
-          </div>
-          <div style={{ color: '#6B7280', fontSize: '11px' }}>
-            {today}
-          </div>
+          </span>
+          <span style={{ color: '#9CA3AF', fontSize: '11px' }}>{today}</span>
         </div>
 
         {/* Cliente y fechas */}
         <div style={{ padding: '14px 20px', borderBottom: '1px solid #F3F4F6' }}>
-          <Row label="Cliente" value={client.full_name} bold />
+          <SectionTitle>CLIENTE</SectionTitle>
+          <Row label="Nombre" value={client.full_name} bold />
           {client.phone && <Row label="Teléfono" value={client.phone} />}
           <Row label="Evento" value={formatDate(rental.event_date)} />
           <Row label="Devolución" value={formatDateShort(rental.return_date)} />
@@ -96,32 +91,24 @@ export const PedidoReceipt = forwardRef<HTMLDivElement, PedidoReceiptProps>(
 
         {/* Productos */}
         <div style={{ padding: '14px 20px', borderBottom: '1px solid #F3F4F6' }}>
-          <div style={{ fontWeight: 'bold', fontSize: '11px', color: '#6B7280', marginBottom: '8px', letterSpacing: '0.05em' }}>
-            PRODUCTOS
-          </div>
+          <SectionTitle>PRODUCTOS</SectionTitle>
           {items.map((item) => {
             const name = (item as any).products?.name ?? '—';
             const isPrecioAmigo = item.precio_cobrado !== item.precio_base;
             return (
-              <div key={item.id} style={{ marginBottom: '6px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <div style={{ flex: 1 }}>
-                    <span style={{ fontWeight: '600' }}>{item.quantity}×</span>
-                    <span style={{ marginLeft: '4px' }}>{name}</span>
-                    {isPrecioAmigo && (
-                      <span style={{
-                        marginLeft: '6px', fontSize: '10px',
-                        color: '#D97706', backgroundColor: '#FEF3C7',
-                        padding: '1px 5px', borderRadius: '4px',
-                      }}>
-                        precio amigo
-                      </span>
-                    )}
-                  </div>
-                  <div style={{ fontFamily: 'monospace', fontWeight: '600', marginLeft: '8px', flexShrink: 0 }}>
-                    {formatGs(item.subtotal)}
-                  </div>
+              <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '6px' }}>
+                <div style={{ flex: 1, marginRight: '8px' }}>
+                  <span style={{ fontWeight: '600' }}>{item.quantity}×</span>
+                  <span style={{ marginLeft: '4px' }}>{name}</span>
+                  {isPrecioAmigo && (
+                    <span style={{ marginLeft: '5px', fontSize: '10px', color: '#D97706', fontStyle: 'italic' }}>
+                      precio amigo
+                    </span>
+                  )}
                 </div>
+                <span style={{ fontFamily: 'monospace', fontWeight: '600', flexShrink: 0 }}>
+                  {formatGs(item.subtotal)}
+                </span>
               </div>
             );
           })}
@@ -129,17 +116,15 @@ export const PedidoReceipt = forwardRef<HTMLDivElement, PedidoReceiptProps>(
 
         {/* Totales */}
         <div style={{ padding: '14px 20px', borderBottom: '1px solid #F3F4F6' }}>
-          <div style={{ fontWeight: 'bold', fontSize: '11px', color: '#6B7280', marginBottom: '8px', letterSpacing: '0.05em' }}>
-            RESUMEN
-          </div>
-          <RowMoney label="Subtotal" value={formatGs(rental.subtotal)} />
-          <RowMoney label="+ Flete" value={formatGs(rental.flete)} />
-          <RowMoney label="− Seña" value={formatGs(rental.sena)} muted />
+          <SectionTitle>RESUMEN</SectionTitle>
+          <MoneyRow label="Subtotal" value={formatGs(rental.subtotal)} />
+          <MoneyRow label="+ Flete" value={formatGs(rental.flete)} />
+          <MoneyRow label="− Seña" value={formatGs(rental.sena)} muted />
           <div style={{ borderTop: '1px dashed #E5E7EB', margin: '8px 0' }} />
-          <RowMoney label="TOTAL" value={formatGs(rental.total)} bold />
-          <RowMoney label="Pagado" value={formatGs(rental.total_pagado)} color="#10B981" />
+          <MoneyRow label="TOTAL" value={formatGs(rental.total)} bold />
+          <MoneyRow label="Pagado" value={formatGs(rental.total_pagado)} color="#10B981" />
           <div style={{ borderTop: '1px solid #E5E7EB', margin: '8px 0' }} />
-          <RowMoney
+          <MoneyRow
             label="Saldo pendiente"
             value={formatGs(Math.max(rental.saldo, 0))}
             bold
@@ -148,13 +133,7 @@ export const PedidoReceipt = forwardRef<HTMLDivElement, PedidoReceiptProps>(
         </div>
 
         {/* Footer */}
-        <div style={{
-          padding: '10px 20px',
-          backgroundColor: '#F9FAFB',
-          textAlign: 'center',
-          color: '#9CA3AF',
-          fontSize: '11px',
-        }}>
+        <div style={{ padding: '10px 20px', backgroundColor: '#F9FAFB', textAlign: 'center', color: '#9CA3AF', fontSize: '11px' }}>
           Generado con OMEGA Alquileres
         </div>
       </div>
@@ -163,6 +142,14 @@ export const PedidoReceipt = forwardRef<HTMLDivElement, PedidoReceiptProps>(
 );
 
 PedidoReceipt.displayName = 'PedidoReceipt';
+
+function SectionTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <div style={{ fontWeight: 'bold', fontSize: '10px', color: '#9CA3AF', marginBottom: '8px', letterSpacing: '0.08em' }}>
+      {children}
+    </div>
+  );
+}
 
 function Row({ label, value, bold }: { label: string; value: string; bold?: boolean }) {
   return (
@@ -173,17 +160,13 @@ function Row({ label, value, bold }: { label: string; value: string; bold?: bool
   );
 }
 
-function RowMoney({ label, value, bold, muted, color }: {
+function MoneyRow({ label, value, bold, muted, color }: {
   label: string; value: string; bold?: boolean; muted?: boolean; color?: string;
 }) {
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
       <span style={{ color: muted ? '#9CA3AF' : '#374151', fontWeight: bold ? 'bold' : 'normal' }}>{label}</span>
-      <span style={{
-        fontFamily: 'monospace',
-        fontWeight: bold ? 'bold' : 'normal',
-        color: color ?? (muted ? '#9CA3AF' : '#111827'),
-      }}>
+      <span style={{ fontFamily: 'monospace', fontWeight: bold ? 'bold' : 'normal', color: color ?? (muted ? '#9CA3AF' : '#111827') }}>
         {value}
       </span>
     </div>

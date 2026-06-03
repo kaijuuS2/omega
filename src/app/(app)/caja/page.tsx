@@ -73,10 +73,10 @@ export default function CajaPage() {
                   <p className="text-xs text-red-600">Egresos</p>
                   <p className="text-sm font-mono font-bold text-red-700">{formatGs(daily?.egresos ?? 0)}</p>
                 </div>
-                <div className={`text-center rounded-xl p-2 ${(daily?.balance ?? 0) >= 0 ? 'bg-accent-50' : 'bg-orange-50'}`}>
-                  <Minus className={`w-4 h-4 mx-auto mb-1 ${(daily?.balance ?? 0) >= 0 ? 'text-accent-600' : 'text-orange-600'}`} />
-                  <p className={`text-xs ${(daily?.balance ?? 0) >= 0 ? 'text-accent-600' : 'text-orange-600'}`}>Balance</p>
-                  <p className={`text-sm font-mono font-bold ${(daily?.balance ?? 0) >= 0 ? 'text-accent-700' : 'text-orange-700'}`}>
+                <div className={`text-center rounded-xl p-2 ${(daily?.balance ?? 0) >= 0 ? 'bg-blue-50' : 'bg-orange-50'}`}>
+                  <Minus className={`w-4 h-4 mx-auto mb-1 ${(daily?.balance ?? 0) >= 0 ? 'text-blue-600' : 'text-orange-600'}`} />
+                  <p className={`text-xs ${(daily?.balance ?? 0) >= 0 ? 'text-blue-600' : 'text-orange-600'}`}>Balance</p>
+                  <p className={`text-sm font-mono font-bold ${(daily?.balance ?? 0) >= 0 ? 'text-blue-700' : 'text-orange-700'}`}>
                     {formatGs(daily?.balance ?? 0)}
                   </p>
                 </div>

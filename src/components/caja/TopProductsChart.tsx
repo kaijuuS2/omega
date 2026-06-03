@@ -21,13 +21,13 @@ export function TopProductsChart({ products, loading }: { products: TopProduct[]
                 <span className="text-sm text-gray-900 truncate">{p.product_name}</span>
               </div>
               <div className="text-right flex-shrink-0 ml-2">
-                <p className="text-xs font-mono font-semibold text-accent-600">{formatGs(p.total_ingresos)}</p>
+                <p className="text-xs font-mono font-semibold text-blue-600">{formatGs(p.total_ingresos)}</p>
                 <p className="text-[10px] text-gray-400">{p.total_unidades} unid.</p>
               </div>
             </div>
             <div className="bg-gray-100 rounded-full h-1.5 overflow-hidden">
               <div
-                className="h-full bg-accent-500 rounded-full transition-all"
+                className="h-full bg-blue-500 rounded-full transition-all"
                 style={{ width: `${(p.total_ingresos / maxIngresos) * 100}%` }}
               />
             </div>

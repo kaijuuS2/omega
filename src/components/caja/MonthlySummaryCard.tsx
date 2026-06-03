@@ -10,7 +10,7 @@ export function MonthlySummaryCard({ data, loading }: { data?: MonthlySummary; l
 
   return (
     <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
-      <div className="bg-accent-600 px-4 py-3">
+      <div className="bg-blue-600 px-4 py-3">
         <div className="flex items-center gap-2">
           <BarChart3 className="w-4 h-4 text-white/80" />
           <span className="text-sm font-semibold text-white">Análisis del mes</span>
@@ -22,7 +22,7 @@ export function MonthlySummaryCard({ data, loading }: { data?: MonthlySummary; l
             icon={BarChart3}
             label="Generado"
             value={formatGs(data.totalGenerado)}
-            color="text-accent-600"
+            color="text-blue-600"
           />
           <StatBox
             icon={TrendingUp}
