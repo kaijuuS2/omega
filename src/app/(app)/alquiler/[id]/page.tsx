@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { MessageCircle, DollarSign, Calendar, MapPin, User, Package, Clock } from 'lucide-react';
+import { MessageCircle, DollarSign, Calendar, MapPin, User, Package, Clock, Share2 } from 'lucide-react';
 import { queryKeys } from '@/lib/queries/keys';
 import { fetchRentalDetail } from '@/lib/queries/rentals';
 import { advanceRentalStatus } from '@/lib/mutations/rentals';
@@ -13,6 +13,7 @@ import { PageSpinner } from '@/components/ui/Spinner';
 import { TotalsPanel } from '@/components/detalle/TotalsPanel';
 import { StatusStepper } from '@/components/detalle/StatusStepper';
 import { RegisterPaymentModal } from '@/components/detalle/RegisterPaymentModal';
+import { ShareButton } from '@/components/detalle/ShareButton';
 import { formatGs } from '@/lib/utils/currency';
 import { formatDate, formatDateShort } from '@/lib/utils/dates';
 import { buildWhatsAppUrl } from '@/lib/utils/whatsapp';
@@ -124,6 +125,8 @@ export default function RentalDetailPage({ params }: { params: { id: string } })
           onAdvance={() => advanceMutation.mutate()}
           isLoading={advanceMutation.isPending}
         />
+
+        <ShareButton rental={rental} client={client} items={items} />
 
         {rental.saldo > 0 && rental.status !== 'Cancelado' && (
           <Button fullWidth size="lg" onClick={() => setShowPayment(true)}>
