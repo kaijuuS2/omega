@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MessageCircle, MapPin, Calendar } from 'lucide-react';
+import { ChevronRight, MapPin, Calendar } from 'lucide-react';
 import { RentalWithClient, SemaforoColor } from '@/lib/types/database';
 import { Badge } from '@/components/ui/Badge';
 import { formatGs } from '@/lib/utils/currency';
@@ -19,7 +19,7 @@ const statusColors: Record<string, 'gray' | 'blue' | 'purple' | 'green'> = {
   Completado: 'green',
 };
 
-export function RentalCard({ rental, color, onWhatsApp }: RentalCardProps) {
+export function RentalCard({ rental, color }: RentalCardProps) {
   const config = semaforoConfig[color];
   const client = rental.clients;
 
@@ -35,9 +35,7 @@ export function RentalCard({ rental, color, onWhatsApp }: RentalCardProps) {
                 <span className="text-xs text-gray-500">{formatDate(rental.event_date)}</span>
               </div>
             </div>
-            <div className="flex items-center gap-2 flex-shrink-0">
-              <Badge color={statusColors[rental.status] ?? 'gray'}>{rental.status}</Badge>
-            </div>
+            <Badge color={statusColors[rental.status] ?? 'gray'}>{rental.status}</Badge>
           </div>
 
           {rental.event_address && (
@@ -54,14 +52,9 @@ export function RentalCard({ rental, color, onWhatsApp }: RentalCardProps) {
                 {formatGs(Math.max(rental.saldo, 0))}
               </p>
             </div>
-            {(client.whatsapp || client.phone) && (
-              <button
-                onClick={e => { e.preventDefault(); onWhatsApp(); }}
-                className="w-10 h-10 flex items-center justify-center rounded-full bg-green-100 text-green-600 hover:bg-green-200 active:scale-95 transition-all"
-              >
-                <MessageCircle className="w-5 h-5" />
-              </button>
-            )}
+            <div className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-400">
+              <ChevronRight className="w-4 h-4" />
+            </div>
           </div>
         </div>
       </div>

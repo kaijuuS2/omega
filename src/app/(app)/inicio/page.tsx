@@ -75,7 +75,7 @@ export default function InicioPage() {
                 key={rental.id}
                 rental={rental}
                 color={getRentalColor(rental)}
-                onWhatsApp={() => handleWhatsApp(rental)}
+                onWhatsApp={() => {}}
               />
             ))}
           </div>
