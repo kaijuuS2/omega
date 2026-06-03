@@ -30,7 +30,7 @@ export default function LoginPage() {
     <div className="min-h-screen bg-white flex flex-col items-center justify-center px-6 pt-safe pb-safe">
       <div className="w-full max-w-sm">
         <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#2563EB] mb-4">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-black mb-4">
             <span className="text-white text-2xl font-bold">Ω</span>
           </div>
           <h1 className="text-2xl font-bold text-gray-900">OMEGA</h1>
