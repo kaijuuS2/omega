@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { MessageCircle, DollarSign, Calendar, MapPin, User, Package, Clock, Share2 } from 'lucide-react';
+import { MessageCircle, DollarSign, Calendar, MapPin, User, Package, Clock } from 'lucide-react';
 import { queryKeys } from '@/lib/queries/keys';
 import { fetchRentalDetail } from '@/lib/queries/rentals';
 import { advanceRentalStatus } from '@/lib/mutations/rentals';
@@ -16,7 +16,6 @@ import { RegisterPaymentModal } from '@/components/detalle/RegisterPaymentModal'
 import { ShareButton } from '@/components/detalle/ShareButton';
 import { formatGs } from '@/lib/utils/currency';
 import { formatDate, formatDateShort } from '@/lib/utils/dates';
-import { buildWhatsAppUrl } from '@/lib/utils/whatsapp';
 import { useToast } from '@/components/ui/Toast';
 import { RentalStatus } from '@/lib/types/database';
 
@@ -50,12 +49,6 @@ export default function RentalDetailPage({ params }: { params: { id: string } })
   const { rental, items, payments } = data;
   const client = (rental as any).clients;
 
-  function handleWhatsApp() {
-    const phone = client?.whatsapp || client?.phone;
-    if (!phone) return;
-    window.open(buildWhatsAppUrl(phone, rental, client), '_blank');
-  }
-
   return (
     <div>
       <PageHeader
@@ -63,14 +56,7 @@ export default function RentalDetailPage({ params }: { params: { id: string } })
         backHref="/inicio"
         subtitle={`Evento: ${formatDate(rental.event_date)}`}
         action={
-          (client?.whatsapp || client?.phone) && (
-            <button
-              onClick={handleWhatsApp}
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-green-100 text-green-600"
-            >
-              <MessageCircle className="w-5 h-5" />
-            </button>
-          )
+          <ShareButton rental={rental} client={client} items={items} iconOnly />
         }
       />
 
@@ -125,8 +111,6 @@ export default function RentalDetailPage({ params }: { params: { id: string } })
           onAdvance={() => advanceMutation.mutate()}
           isLoading={advanceMutation.isPending}
         />
-
-        <ShareButton rental={rental} client={client} items={items} />
 
         {rental.saldo > 0 && rental.status !== 'Cancelado' && (
           <Button fullWidth size="lg" onClick={() => setShowPayment(true)}>

@@ -11,9 +11,10 @@ interface ShareButtonProps {
   rental: Rental;
   client: Client;
   items: RentalItemWithProduct[];
+  iconOnly?: boolean;
 }
 
-export function ShareButton({ rental, client, items }: ShareButtonProps) {
+export function ShareButton({ rental, client, items, iconOnly = false }: ShareButtonProps) {
   const [loading, setLoading] = useState(false);
 
   async function handleShare() {
@@ -79,6 +80,22 @@ export function ShareButton({ rental, client, items }: ShareButtonProps) {
     } finally {
       setLoading(false);
     }
+  }
+
+  if (iconOnly) {
+    return (
+      <button
+        onClick={handleShare}
+        disabled={loading}
+        className="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 disabled:opacity-50 transition-colors"
+        aria-label="Compartir pedido"
+      >
+        {loading
+          ? <span className="w-4 h-4 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />
+          : <Share2 className="w-5 h-5" />
+        }
+      </button>
+    );
   }
 
   return (
