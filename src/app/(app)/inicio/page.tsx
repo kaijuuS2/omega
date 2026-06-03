@@ -1,6 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
+import { LogOut, CalendarCheck } from 'lucide-react';
 import { queryKeys } from '@/lib/queries/keys';
 import { fetchActiveRentals } from '@/lib/queries/rentals';
 import { getRentalColor, getSemaforoCounts } from '@/lib/utils/semaforo';
@@ -9,12 +10,13 @@ import { SemaforoHeader } from '@/components/inicio/SemaforoHeader';
 import { RentalCard } from '@/components/inicio/RentalCard';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { useAuth } from '@/providers/AuthProvider';
 import { RentalWithClient, SemaforoColor } from '@/lib/types/database';
-import { CalendarCheck } from 'lucide-react';
 
 const COLOR_ORDER: Record<SemaforoColor, number> = { red: 0, yellow: 1, green: 2 };
 
 export default function InicioPage() {
+  const { signOut } = useAuth();
   const { data: rentals = [], isLoading } = useQuery({
     queryKey: queryKeys.rentals.active,
     queryFn: fetchActiveRentals,
@@ -38,7 +40,19 @@ export default function InicioPage() {
 
   return (
     <div>
-      <PageHeader title="OMEGA" subtitle="Alquileres activos" />
+      <PageHeader
+        title="OMEGA"
+        subtitle="Alquileres activos"
+        action={
+          <button
+            onClick={signOut}
+            className="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-red-50 hover:text-red-500 transition-colors"
+            aria-label="Cerrar sesión"
+          >
+            <LogOut className="w-4 h-4" />
+          </button>
+        }
+      />
       <SemaforoHeader counts={counts} loading={isLoading} />
 
       <div className="px-4 pt-4 pb-2">

@@ -38,18 +38,17 @@ export const PedidoReceipt = forwardRef<HTMLDivElement, PedidoReceiptProps>(
       >
         {/* Header negro, esquinas rectas */}
         <div style={{ backgroundColor: '#111827', padding: '18px 20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-          {/* Logo centrado en su cuadrado */}
+          {/* Logo — textAlign+lineHeight más fiable que flex en html2canvas */}
           <div style={{
             width: '36px',
             height: '36px',
             borderRadius: '8px',
             backgroundColor: '#2563EB',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            textAlign: 'center',
+            lineHeight: '36px',
             flexShrink: 0,
           }}>
-            <span style={{ color: '#fff', fontWeight: 'bold', fontSize: '20px', lineHeight: 1 }}>Ω</span>
+            <span style={{ color: '#fff', fontWeight: 'bold', fontSize: '22px', verticalAlign: 'middle' }}>Ω</span>
           </div>
           <div>
             <div style={{ color: '#fff', fontWeight: 'bold', fontSize: '15px' }}>OMEGA Alquileres</div>

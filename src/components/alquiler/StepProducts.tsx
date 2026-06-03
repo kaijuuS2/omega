@@ -104,7 +104,19 @@ export function StepProducts({ onNext, onPrev }: StepProductsProps) {
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="text-sm font-bold w-6 text-center">{item.quantity}</span>
+                        <input
+                          type="number"
+                          inputMode="numeric"
+                          value={item.quantity}
+                          min={1}
+                          max={item.product.stock_disponible}
+                          onChange={e => {
+                            const v = parseInt(e.target.value) || 1;
+                            const clamped = Math.min(Math.max(v, 1), item.product.stock_disponible);
+                            updateItem(item.product.id, { quantity: clamped });
+                          }}
+                          className="w-10 text-sm font-bold text-center bg-gray-50 border border-gray-200 rounded-lg py-1 focus:outline-none focus:ring-1 focus:ring-gray-400"
+                        />
                         <button
                           onClick={() => handleQtyChange(item.product.id, 1)}
                           disabled={item.quantity >= item.product.stock_disponible}
